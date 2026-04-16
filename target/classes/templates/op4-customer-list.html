@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Opción 4 - Customer</title></head>
+<body>
+<h2>Opción 4: Query Methods sobre Customer</h2>
+<form method="get" th:action="@{/opcion4/customer/country}">
+    <input type="text" name="country" placeholder="País" />
+    <button type="submit">Buscar por país</button>
+</form><br>
+<form method="get" th:action="@{/opcion4/customer/company}">
+    <input type="text" name="company" placeholder="Empresa" />
+    <button type="submit">Buscar por empresa</button>
+</form>
+<table border="1" cellpadding="8" style="margin-top:15px;">
+    <tr><th>ID</th><th>Empresa</th><th>País</th></tr>
+    <tr th:each="c : ${customers}">
+        <td th:text="${c.customerId}"></td>
+        <td th:text="${c.companyName}"></td>
+        <td th:text="${c.country}"></td>
+    </tr>
+</table>
+</body>
+</html>

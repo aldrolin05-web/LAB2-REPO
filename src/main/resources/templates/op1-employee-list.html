@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Opción 1 - Lista</title></head>
+<body>
+<h2>Opción 1: Lista de employees</h2>
+<p><a th:href="@{/opcion1/employee/new}">Nuevo employee</a></p>
+<table border="1" cellpadding="8">
+    <tr><th>ID</th><th>Nombre</th><th>Apellido</th><th>Email</th><th>Job</th><th>Salario</th><th>Acciones</th></tr>
+    <tr th:each="e : ${employees}">
+        <td th:text="${e.employeeId}"></td>
+        <td th:text="${e.firstName}"></td>
+        <td th:text="${e.lastName}"></td>
+        <td th:text="${e.email}"></td>
+        <td th:text="${e.job != null ? e.job.jobTitle : ''}"></td>
+        <td th:text="${e.salary}"></td>
+        <td>
+            <a th:href="@{/opcion1/employee/edit(id=${e.employeeId})}">Editar</a> |
+            <a th:href="@{/opcion1/employee/delete(id=${e.employeeId})}">Eliminar</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
